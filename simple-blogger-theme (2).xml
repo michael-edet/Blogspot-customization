@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection'
+  xmlns='http://www.w3.org/1999/xhtml'
+  xmlns:b='http://www.google.com/2005/gml/b'
+  xmlns:data='http://www.google.com/2005/gml/data'
+  xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+
+  <!-- ##########################################################################
+       READ ME FIRST (BEGINNER GUIDE)
+
+       This file has 7 "BOXES" where you can add your own code.
+       Search this file for the word BOX to find them (Ctrl + F).
+
+       Every box looks like this:
+
+           ===== BOX 3 START =====
+           (empty space here)
+           ===== BOX 3 END =====
+
+       HOW TO ADD YOUR OWN CODE:
+         1. Find the box you want.
+         2. Click on the empty line between START and END.
+         3. Paste your code there.
+         4. Click Save.
+
+       If you leave a box empty, nothing shows. That is fine.
+
+       THREE SMALL RULES:
+         - Do not delete the START and END lines.
+         - Close every tag you open (<p> needs </p>).
+         - Write & as &amp;  (example: Tom &amp; Jerry).
+
+       Lines that start with  <!--  and end with  -->  are just notes.
+       Blogger ignores them, so you cannot break anything by reading them.
+       ########################################################################## -->
+
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <title><data:blog.pageTitle/></title>
+  <b:include data='blog' name='all-head-content'/>
+
+  <!-- ===== STYLE FILE LINK =====
+       If you have a style.css file online, replace the address below with yours.
+       If you do not have one, leave it as it is. -->
+  <link href='https://YOUR-SITE.com/style.css' rel='stylesheet' type='text/css'/>
+
+  <!-- ===== BOX 1 START =====
+       WHERE: Hidden settings area (nobody sees it on the page).
+       GOOD FOR: Google verification tags, font links, tracking tags.
+       Paste your code on the empty line below. -->
+
+  <!-- ===== BOX 1 END ===== -->
+
+  <b:skin><![CDATA[
+    body{font-family:Arial,sans-serif;margin:0;background:#f5f5f5;color:#222}
+    .wrap{max-width:900px;margin:auto;padding:12px}
+    header{background:#111;color:#fff}
+    header a{color:#fff;text-decoration:none;font-weight:bold}
+    nav a{margin-right:14px}
+    .card{background:#fff;padding:14px;margin:12px 0;border-radius:8px}
+    .card h2{margin:0 0 6px}
+    .card a{color:#0a58ca;text-decoration:none}
+    .label a{font-size:12px;background:#eee;padding:2px 8px;border-radius:10px;margin-right:6px}
+    .pager{display:flex;justify-content:space-between;margin:12px 0}
+    .pager a{color:#0a58ca;text-decoration:none;font-weight:bold}
+    .custom-html:empty{display:none}
+    footer{color:#fff;margin-top:24px;text-align:center}
+    footer .wrap{padding:20px 12px}
+    footer a{color:#fff;margin:0 8px}
+    .footer-default{background:#111}
+    .footer-news{background:#0a58ca}
+    .footer-sports{background:#198754}
+    .footer-entertainment{background:#b02a7a}
+  ]]></b:skin>
+</head>
+
+<body>
+
+<!-- ===== TOP MENU (Home, News, Sports, Entertainment) ===== -->
+<header>
+  <div class='wrap'>
+    <nav>
+      <a expr:href='data:blog.homepageUrl'>Home</a>
+      <a expr:href='data:blog.homepageUrl + "search/label/News"'>News</a>
+      <a expr:href='data:blog.homepageUrl + "search/label/Sports"'>Sports</a>
+      <a expr:href='data:blog.homepageUrl + "search/label/Entertainment"'>Entertainment</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== BOX 2 START =====
+     WHERE: Right under the top menu, on EVERY page.
+     GOOD FOR: An announcement bar, a banner, an ad.
+     Paste your code between the two div lines below. -->
+<div class='custom-html' data-include=''>
+
+</div>
+<!-- ===== BOX 2 END ===== -->
+
+<b:section id='main' showaddelement='no'>
+  <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2'>
+
+    <!-- The main part of the page: posts and footer -->
+    <b:includable id='main' var='top'>
+      <div class='wrap'>
+
+        <!-- ===== BOX 3 START =====
+             WHERE: Top of the content, on the HOME page ONLY.
+             GOOD FOR: A welcome message, a featured story.
+             Paste your code between the two div lines below. -->
+        <b:if cond='data:blog.pageType == "index" and not data:blog.searchLabel'>
+          <div class='custom-html' data-include=''>
+
+          </div>
+        </b:if>
+        <!-- ===== BOX 3 END ===== -->
+
+        <!-- ===== BOX 4 START =====
+             WHERE: Top of the content, on CATEGORY pages ONLY
+                    (the News, Sports and Entertainment pages).
+             GOOD FOR: A short description of the category.
+             Paste your code between the two div lines below. -->
+        <b:if cond='data:blog.searchLabel'>
+          <div class='custom-html' data-include=''>
+
+          </div>
+        </b:if>
+        <!-- ===== BOX 4 END ===== -->
+
+        <!-- Page titles -->
+        <b:if cond='data:blog.searchLabel'>
+          <h1>Category: <data:blog.searchLabel/></h1>
+        </b:if>
+
+        <b:if cond='data:blog.pageType == "index" and not data:blog.searchLabel'>
+          <h1>Latest Posts</h1>
+        </b:if>
+
+        <b:loop values='data:posts' var='post'>
+
+          <!-- A single post opened on its own page -->
+          <b:if cond='data:blog.pageType == "item"'>
+            <article class='card'>
+              <h1><data:post.title/></h1>
+              <div><data:post.body/></div>
+              <div class='label'>
+                <b:loop values='data:post.labels' var='label'>
+                  <a expr:href='data:label.url'><data:label.name/></a>
+                </b:loop>
+              </div>
+            </article>
+
+            <!-- ===== BOX 5 START =====
+                 WHERE: Right under a post, when someone opens a post ONLY.
+                 GOOD FOR: A share buttons bar, "Follow us" message, an ad.
+                 Paste your code between the two div lines below. -->
+            <div class='custom-html' data-include=''>
+
+            </div>
+            <!-- ===== BOX 5 END ===== -->
+
+          <!-- Posts shown as small cards on Home and category pages -->
+          <b:else/>
+            <div class='card'>
+              <h2><a expr:href='data:post.url'><data:post.title/></a></h2>
+              <p><data:post.snippet/></p>
+              <div class='label'>
+                <b:loop values='data:post.labels' var='label'>
+                  <a expr:href='data:label.url'><data:label.name/></a>
+                </b:loop>
+              </div>
+            </div>
+          </b:if>
+
+        </b:loop>
+
+        <!-- Newer / Older buttons -->
+        <b:if cond='data:blog.pageType != "item"'>
+          <div class='pager'>
+            <b:if cond='data:newerPageUrl'>
+              <a expr:href='data:newerPageUrl'>&#171; Newer</a>
+            </b:if>
+            <b:if cond='data:olderPageUrl'>
+              <a expr:href='data:olderPageUrl'>Older &#187;</a>
+            </b:if>
+          </div>
+        </b:if>
+
+        <!-- ===== BOX 6 START =====
+             WHERE: Just above the footer, on EVERY page.
+             GOOD FOR: A newsletter sign-up, an ad.
+             Paste your code between the two div lines below. -->
+        <div class='custom-html' data-include=''>
+
+        </div>
+        <!-- ===== BOX 6 END ===== -->
+
+      </div>
+
+      <!-- ===== FOOTER PICKER (do not change) =====
+           Post pages get the same footer as their category.
+           The category is the FIRST label of the post. -->
+      <b:if cond='data:blog.pageType == "item"'>
+        <b:loop values='data:posts' var='post'>
+          <b:if cond='data:post.labels'>
+            <b:loop index='li' values='data:post.labels' var='label'>
+              <b:if cond='data:li == 0'>
+                <b:include data='label' name='catFooter'/>
+              </b:if>
+            </b:loop>
+          <b:else/>
+            <b:include name='defaultFooter'/>
+          </b:if>
+        </b:loop>
+
+      <b:elseif cond='data:blog.searchLabel'/>
+        <b:loop index='pi' values='data:posts' var='post'>
+          <b:if cond='data:pi == 0'>
+            <b:loop values='data:post.labels' var='label'>
+              <b:if cond='data:label.name == data:blog.searchLabel'>
+                <b:include data='label' name='catFooter'/>
+              </b:if>
+            </b:loop>
+          </b:if>
+        </b:loop>
+
+      <b:else/>
+        <b:include name='defaultFooter'/>
+      </b:if>
+    </b:includable>
+
+    <!-- ===== THE 3 CATEGORY FOOTERS =====
+         News = blue, Sports = green, Entertainment = pink.
+         Change the words inside <h3> and <p> to change what the footer says. -->
+    <b:includable id='catFooter' var='label'>
+      <b:if cond='data:label.name == "News"'>
+        <footer class='footer-news'>
+          <div class='wrap'>
+            <h3>News Footer</h3>
+            <p>Breaking stories and daily headlines.</p>
+            <a expr:href='data:blog.homepageUrl'>Home</a>
+            <a expr:href='data:blog.homepageUrl + "search/label/Sports"'>Sports</a>
+            <a expr:href='data:blog.homepageUrl + "search/label/Entertainment"'>Entertainment</a>
+          </div>
+        </footer>
+
+      <b:elseif cond='data:label.name == "Sports"'/>
+        <footer class='footer-sports'>
+          <div class='wrap'>
+            <h3>Sports Footer</h3>
+            <p>Scores, highlights and match updates.</p>
+            <a expr:href='data:blog.homepageUrl'>Home</a>
+            <a expr:href='data:blog.homepageUrl + "search/label/News"'>News</a>
+            <a expr:href='data:blog.homepageUrl + "search/label/Entertainment"'>Entertainment</a>
+          </div>
+        </footer>
+
+      <b:elseif cond='data:label.name == "Entertainment"'/>
+        <footer class='footer-entertainment'>
+          <div class='wrap'>
+            <h3>Entertainment Footer</h3>
+            <p>Celebrity, movies and music buzz.</p>
+            <a expr:href='data:blog.homepageUrl'>Home</a>
+            <a expr:href='data:blog.homepageUrl + "search/label/News"'>News</a>
+            <a expr:href='data:blog.homepageUrl + "search/label/Sports"'>Sports</a>
+          </div>
+        </footer>
+
+      <b:else/>
+        <b:include name='defaultFooter'/>
+      </b:if>
+    </b:includable>
+
+    <!-- ===== THE PLAIN FOOTER (Home page and unlabeled posts) ===== -->
+    <b:includable id='defaultFooter'>
+      <footer class='footer-default'>
+        <div class='wrap'>
+          <p>&#169; <data:blog.title/></p>
+        </div>
+      </footer>
+    </b:includable>
+
+  </b:widget>
+</b:section>
+
+<!-- ===== BOX 7 START =====
+     WHERE: Very bottom of the page, under the footer, on EVERY page.
+     GOOD FOR: Copyright line, extra links, a chat button.
+     Paste your code between the two div lines below. -->
+<div class='custom-html' data-include=''>
+
+</div>
+<!-- ===== BOX 7 END ===== -->
+
+<!-- ===== ADVANCED (BEGINNERS CAN IGNORE THIS) =====
+     Boxes 2 to 7 can also load a code file stored online.
+     To do that, put the file's web address inside data-include='' like this:
+       data-include='https://my-site.com/banner.html'
+     If you pasted code into the box instead, leave data-include='' empty.
+     Do not delete the script below. -->
+<script>
+//<![CDATA[
+document.querySelectorAll('[data-include]').forEach(function (el) {
+  var url = el.getAttribute('data-include');
+  if (!url) return;
+  fetch(url)
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (html) { if (html) el.innerHTML = html; })
+    .catch(function () {});
+});
+//]]>
+</script>
+
+<!-- ===== SCRIPT FILE LINK =====
+     If you have a script.js file online, replace the address below with yours.
+     If you do not have one, leave it as it is. -->
+<script src='https://YOUR-SITE.com/script.js'></script>
+
+</body>
+</html>
