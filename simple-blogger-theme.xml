@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection'
+  xmlns='http://www.w3.org/1999/xhtml'
+  xmlns:b='http://www.google.com/2005/gml/b'
+  xmlns:data='http://www.google.com/2005/gml/data'
+  xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <title><data:blog.pageTitle/></title>
+  <b:include data='blog' name='all-head-content'/>
+
+  <!-- ============ CSS FILE SPACE ============ -->
+  <!-- Replace the URL with your hosted CSS file (GitHub, Netlify, etc.) -->
+  <link href='https://YOUR-SITE.com/style.css' rel='stylesheet' type='text/css'/>
+  <!-- ========================================= -->
+
+  <b:skin><![CDATA[
+    body{font-family:Arial,sans-serif;margin:0;background:#f5f5f5;color:#222}
+    .wrap{max-width:900px;margin:auto;padding:12px}
+    header{background:#111;color:#fff}
+    header a{color:#fff;text-decoration:none;font-weight:bold}
+    nav a{margin-right:14px}
+    .card{background:#fff;padding:14px;margin:12px 0;border-radius:8px}
+    .card h2{margin:0 0 6px}
+    .card a{color:#0a58ca;text-decoration:none}
+    .label a{font-size:12px;background:#eee;padding:2px 8px;border-radius:10px;margin-right:6px}
+    .pager{display:flex;justify-content:space-between;margin:12px 0}
+    .pager a{color:#0a58ca;text-decoration:none;font-weight:bold}
+    footer{color:#fff;margin-top:24px;text-align:center}
+    footer .wrap{padding:20px 12px}
+    footer a{color:#fff;margin:0 8px}
+    .footer-default{background:#111}
+    .footer-news{background:#0a58ca}
+    .footer-sports{background:#198754}
+    .footer-entertainment{background:#b02a7a}
+  ]]></b:skin>
+</head>
+
+<body>
+<!-- LEVEL 1: HOME (header + navigation to categories) -->
+<header>
+  <div class='wrap'>
+    <nav>
+      <a expr:href='data:blog.homepageUrl'>Home</a>
+      <a expr:href='data:blog.homepageUrl + "search/label/News"'>News</a>
+      <a expr:href='data:blog.homepageUrl + "search/label/Sports"'>Sports</a>
+      <a expr:href='data:blog.homepageUrl + "search/label/Entertainment"'>Entertainment</a>
+    </nav>
+  </div>
+</header>
+
+<b:section id='main' showaddelement='no'>
+  <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2'>
+
+    <!-- =====================================================
+         MAIN: posts + footer
+         ===================================================== -->
+    <b:includable id='main' var='top'>
+      <div class='wrap'>
+
+        <!-- LEVEL 2: CATEGORY PAGE (label) -->
+        <b:if cond='data:blog.searchLabel'>
+          <h1>Category: <data:blog.searchLabel/></h1>
+        </b:if>
+
+        <b:if cond='data:blog.pageType == "index" and not data:blog.searchLabel'>
+          <h1>Latest Posts</h1>
+        </b:if>
+
+        <b:loop values='data:posts' var='post'>
+
+          <!-- LEVEL 3: POST DETAIL PAGE -->
+          <b:if cond='data:blog.pageType == "item"'>
+            <article class='card'>
+              <h1><data:post.title/></h1>
+              <div><data:post.body/></div>
+              <div class='label'>
+                <b:loop values='data:post.labels' var='label'>
+                  <a expr:href='data:label.url'><data:label.name/></a>
+                </b:loop>
+              </div>
+            </article>
+
+          <!-- HOME / CATEGORY: post list cards -->
+          <b:else/>
+            <div class='card'>
+              <h2><a expr:href='data:post.url'><data:post.title/></a></h2>
+              <p><data:post.snippet/></p>
+              <div class='label'>
+                <b:loop values='data:post.labels' var='label'>
+                  <a expr:href='data:label.url'><data:label.name/></a>
+                </b:loop>
+              </div>
+            </div>
+          </b:if>
+
+        </b:loop>
+
+        <!-- Pagination (Home and category pages) -->
+        <b:if cond='data:blog.pageType != "item"'>
+          <div class='pager'>
+            <b:if cond='data:newerPageUrl'>
+              <a expr:href='data:newerPageUrl'>&#171; Newer</a>
+            </b:if>
+            <b:if cond='data:olderPageUrl'>
+              <a expr:href='data:olderPageUrl'>Older &#187;</a>
+            </b:if>
+          </div>
+        </b:if>
+
+      </div>
+
+      <!-- =====================================================
+           FOOTER SELECTION
+           One footer per category. Post detail pages use the
+           footer of their category (the post's FIRST label).
+           ===================================================== -->
+      <b:if cond='data:blog.pageType == "item"'>
+        <!-- POST DETAIL: use the footer of the post's category -->
+        <b:loop values='data:posts' var='post'>
+          <b:if cond='data:post.labels'>
+            <b:loop index='li' values='data:post.labels' var='label'>
+              <b:if cond='data:li == 0'>
+                <b:include data='label' name='catFooter'/>
+              </b:if>
+            </b:loop>
+          <b:else/>
+            <b:include name='defaultFooter'/>
+          </b:if>
+        </b:loop>
+
+      <b:elseif cond='data:blog.searchLabel'/>
+        <!-- CATEGORY PAGE: footer of the label being viewed -->
+        <b:loop index='pi' values='data:posts' var='post'>
+          <b:if cond='data:pi == 0'>
+            <b:loop values='data:post.labels' var='label'>
+              <b:if cond='data:label.name == data:blog.searchLabel'>
+                <b:include data='label' name='catFooter'/>
+              </b:if>
+            </b:loop>
+          </b:if>
+        </b:loop>
+
+      <b:else/>
+        <!-- HOME and other pages -->
+        <b:include name='defaultFooter'/>
+      </b:if>
+    </b:includable>
+
+    <!-- =====================================================
+         CATEGORY FOOTERS (single source of truth).
+         Used by BOTH category pages and post detail pages.
+         To add a category: add an <b:elseif> block here.
+         ===================================================== -->
+    <b:includable id='catFooter' var='label'>
+      <b:if cond='data:label.name == "News"'>
+        <footer class='footer-news'>
+          <div class='wrap'>
+            <h3>News Footer</h3>
+            <p>Breaking stories and daily headlines.</p>
+            <a expr:href='data:blog.homepageUrl'>Home</a>
+            <a expr:href='data:blog.homepageUrl + "search/label/Sports"'>Sports</a>
+            <a expr:href='data:blog.homepageUrl + "search/label/Entertainment"'>Entertainment</a>
+          </div>
+        </footer>
+
+      <b:elseif cond='data:label.name == "Sports"'/>
+        <footer class='footer-sports'>
+          <div class='wrap'>
+            <h3>Sports Footer</h3>
+            <p>Scores, highlights and match updates.</p>
+            <a expr:href='data:blog.homepageUrl'>Home</a>
+            <a expr:href='data:blog.homepageUrl + "search/label/News"'>News</a>
+            <a expr:href='data:blog.homepageUrl + "search/label/Entertainment"'>Entertainment</a>
+          </div>
+        </footer>
+
+      <b:elseif cond='data:label.name == "Entertainment"'/>
+        <footer class='footer-entertainment'>
+          <div class='wrap'>
+            <h3>Entertainment Footer</h3>
+            <p>Celebrity, movies and music buzz.</p>
+            <a expr:href='data:blog.homepageUrl'>Home</a>
+            <a expr:href='data:blog.homepageUrl + "search/label/News"'>News</a>
+            <a expr:href='data:blog.homepageUrl + "search/label/Sports"'>Sports</a>
+          </div>
+        </footer>
+
+      <b:else/>
+        <b:include name='defaultFooter'/>
+      </b:if>
+    </b:includable>
+
+    <!-- Default footer: Home, unlabeled posts, unknown categories -->
+    <b:includable id='defaultFooter'>
+      <footer class='footer-default'>
+        <div class='wrap'>
+          <p>&#169; <data:blog.title/></p>
+        </div>
+      </footer>
+    </b:includable>
+
+  </b:widget>
+</b:section>
+
+<!-- ============ JS FILE SPACE ============ -->
+<!-- Replace the URL with your hosted JS file (GitHub, Netlify, etc.) -->
+<script src='https://YOUR-SITE.com/script.js'></script>
+<!-- ======================================== -->
+
+</body>
+</html>
