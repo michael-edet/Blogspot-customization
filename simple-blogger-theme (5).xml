@@ -1,0 +1,593 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:version='2' class='v2' expr:dir='data:blog.languageDirection'
+  xmlns='http://www.w3.org/1999/xhtml'
+  xmlns:b='http://www.google.com/2005/gml/b'
+  xmlns:data='http://www.google.com/2005/gml/data'
+  xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+
+  <!-- ##########################################################################
+       READ ME FIRST (BEGINNER GUIDE)
+
+       This theme has 3 kinds of pages:
+         1. HOME page (plain dark header and footer)
+         2. CATEGORY pages (News, Sports, Entertainment) and the posts inside them.
+            Each category has its OWN HEADER and its OWN FOOTER. A post page uses
+            the header and footer of its category (its FIRST label).
+         3. EXTRA PAGES that belong to NO category: About, Contact, Privacy Policy,
+            Disclaimer and Terms. They are BUILT INTO THIS FILE. You do not
+            create anything in Blogger. Just edit the words here.
+
+       To find them press Ctrl + F and search for:   EXTRA PAGE 1
+       (then EXTRA PAGE 2, 3, 4, 5)
+
+       This file also has 8 BOXES where you can add your own code.
+       Press Ctrl + F and search for the word BOX to find them.
+
+       Every box looks like this:
+
+           ===== BOX 3 START =====
+           (empty space here)
+           ===== BOX 3 END =====
+
+       HOW TO ADD YOUR OWN CODE:
+         1. Find the box you want.
+         2. Click on the empty line between START and END.
+         3. Paste your code there.
+         4. Click Save.
+
+       If you leave a box empty, nothing shows. That is fine.
+
+       THREE SMALL RULES:
+         - Do not delete the START and END lines.
+         - Close every tag you open (a p tag needs a closing p tag).
+         - Write the and sign as &amp;  (example: Tom &amp; Jerry).
+
+       Lines that start with the arrow-comment symbol are just notes.
+       Blogger ignores them, so you cannot break anything by reading them.
+       ########################################################################## -->
+
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <title><data:blog.pageTitle/></title>
+  <b:include data='blog' name='all-head-content'/>
+
+  <!-- ===== STYLE FILE LINK =====
+       If you have a style.css file online, replace the address below with yours.
+       If you do not have one, leave it as it is. -->
+  <link href='https://YOUR-SITE.com/style.css' rel='stylesheet' type='text/css'/>
+
+  <!-- ===== BOX 1 START =====
+       WHERE: Hidden settings area (nobody sees it on the page).
+       GOOD FOR: Google verification tags, font links, tracking tags.
+       Paste your code on the empty line below. -->
+
+  <!-- ===== BOX 1 END ===== -->
+
+  <b:skin><![CDATA[
+    body{font-family:Arial,sans-serif;margin:0;background:#f5f5f5;color:#222;line-height:1.55}
+    .wrap{max-width:900px;margin:auto;padding:12px}
+    header{background:#111;color:#fff}
+    header a{color:#fff;text-decoration:none;font-weight:bold}
+    .brand{font-size:22px;margin-bottom:8px}
+    .brand .tag{font-size:12px;font-weight:normal;letter-spacing:1px;text-transform:uppercase;opacity:.85;margin-left:10px}
+    nav a{margin-right:14px}
+    .pagesbar{font-size:13px;margin-top:6px}
+    .pagesbar a{font-weight:normal;opacity:.8;margin-right:12px}
+    .header-default{background:#111}
+    .header-news{background:#0a58ca;border-bottom:4px solid #6ea8fe}
+    .header-sports{background:linear-gradient(90deg,#198754,#146c43);border-bottom:4px solid #ffc107}
+    .header-entertainment{background:linear-gradient(90deg,#b02a7a,#6f42c1);border-bottom:4px solid #ffd6f0}
+    .header-entertainment .brand{font-style:italic}
+    .card{background:#fff;padding:14px;margin:12px 0;border-radius:8px}
+    .card h2{margin:0 0 6px}
+    .card a{color:#0a58ca;text-decoration:none}
+    .label a{font-size:12px;background:#eee;padding:2px 8px;border-radius:10px;margin-right:6px}
+    .pager{display:flex;justify-content:space-between;margin:12px 0}
+    .pager a{color:#0a58ca;text-decoration:none;font-weight:bold}
+    .custom-html:empty{display:none}
+    /* Built-in extra pages: hidden until their link is clicked */
+    .extra-page{display:none}
+    .extra-page:target{display:block}
+    .box-extra{display:none}
+    body.show-page .main-content{display:none}
+    body.show-page .box-extra:not(:empty){display:block}
+    body:has(.extra-page:target) .main-content{display:none}
+    footer{color:#fff;margin-top:24px;text-align:center}
+    footer .wrap{padding:20px 12px}
+    footer a{color:#fff;margin:0 8px}
+    .pagelinks{font-size:13px;opacity:.9;margin-top:10px}
+    .footer-default{background:#111}
+    .footer-news{background:#0a58ca}
+    .footer-sports{background:#198754}
+    .footer-entertainment{background:#b02a7a}
+  ]]></b:skin>
+</head>
+
+<body>
+
+<b:section id='main' showaddelement='no'>
+  <b:widget id='Blog1' locked='true' title='Blog Posts' type='Blog' version='2'>
+
+    <!-- The main part of the page: posts, extra pages and footer -->
+    <b:includable id='main' var='top'>
+
+      <!-- ===== HEADER PICKER (do not change) =====
+           Category pages use the header of that category.
+           Post pages use the header of the post's FIRST label.
+           The Home page, extra pages and anything else use the plain header. -->
+      <b:if cond='data:blog.pageType == "item"'>
+        <b:loop values='data:posts' var='post'>
+          <b:if cond='data:post.labels'>
+            <b:loop index='hi' values='data:post.labels' var='label'>
+              <b:if cond='data:hi == 0'>
+                <b:include data='label' name='catHeader'/>
+              </b:if>
+            </b:loop>
+          <b:else/>
+            <b:include name='defaultHeader'/>
+          </b:if>
+        </b:loop>
+
+      <b:elseif cond='data:blog.searchLabel'/>
+        <b:if cond='data:posts'>
+          <b:loop index='hp' values='data:posts' var='post'>
+            <b:if cond='data:hp == 0'>
+              <b:loop values='data:post.labels' var='label'>
+                <b:if cond='data:label.name == data:blog.searchLabel'>
+                  <b:include data='label' name='catHeader'/>
+                </b:if>
+              </b:loop>
+            </b:if>
+          </b:loop>
+        <b:else/>
+          <b:include name='defaultHeader'/>
+        </b:if>
+
+      <b:else/>
+        <b:include name='defaultHeader'/>
+      </b:if>
+
+      <!-- ===== BOX 2 START =====
+           WHERE: Right under the header, on EVERY page.
+           GOOD FOR: An announcement bar, a banner, an ad.
+           Paste your code between the two div lines below. -->
+      <div class='custom-html' data-include=''>
+
+      </div>
+      <!-- ===== BOX 2 END ===== -->
+
+      <div class='wrap'>
+
+        <!-- ===== THE NORMAL CONTENT (posts, categories). Hidden when an extra page is open. ===== -->
+        <div class='main-content'>
+
+          <!-- ===== BOX 3 START =====
+               WHERE: Top of the content, on the HOME page ONLY.
+               GOOD FOR: A welcome message, a featured story.
+               Paste your code between the two div lines below. -->
+          <b:if cond='data:blog.pageType == "index" and not data:blog.searchLabel'>
+            <div class='custom-html' data-include=''>
+
+            </div>
+          </b:if>
+          <!-- ===== BOX 3 END ===== -->
+
+          <!-- ===== BOX 4 START =====
+               WHERE: Top of the content, on CATEGORY pages ONLY
+                      (the News, Sports and Entertainment pages).
+               GOOD FOR: A short description of the category.
+               Paste your code between the two div lines below. -->
+          <b:if cond='data:blog.searchLabel'>
+            <div class='custom-html' data-include=''>
+
+            </div>
+          </b:if>
+          <!-- ===== BOX 4 END ===== -->
+
+          <!-- Page titles for Home and category pages -->
+          <b:if cond='data:blog.searchLabel'>
+            <h1>Category: <data:blog.searchLabel/></h1>
+          </b:if>
+
+          <b:if cond='data:blog.pageType == "index" and not data:blog.searchLabel'>
+            <h1>Latest Posts</h1>
+          </b:if>
+
+          <b:loop values='data:posts' var='post'>
+
+            <!-- A single post opened on its own page -->
+            <b:if cond='data:blog.pageType == "item"'>
+              <article class='card'>
+                <h1><data:post.title/></h1>
+                <div><data:post.body/></div>
+                <div class='label'>
+                  <b:loop values='data:post.labels' var='label'>
+                    <a expr:href='data:label.url'><data:label.name/></a>
+                  </b:loop>
+                </div>
+              </article>
+
+              <!-- ===== BOX 6 START =====
+                   WHERE: Right under a post, when someone opens a post ONLY.
+                   GOOD FOR: A share buttons bar, "Follow us" message, an ad.
+                   Paste your code between the two div lines below. -->
+              <div class='custom-html' data-include=''>
+
+              </div>
+              <!-- ===== BOX 6 END ===== -->
+
+            <!-- A page made with Blogger's own Pages menu (optional, you do not need it) -->
+            <b:elseif cond='data:blog.pageType == "static_page"'/>
+              <article class='card'>
+                <h1><data:post.title/></h1>
+                <div><data:post.body/></div>
+              </article>
+
+            <!-- Posts shown as small cards on Home and category pages -->
+            <b:else/>
+              <div class='card'>
+                <h2><a expr:href='data:post.url'><data:post.title/></a></h2>
+                <p><data:post.snippet/></p>
+                <div class='label'>
+                  <b:loop values='data:post.labels' var='label'>
+                    <a expr:href='data:label.url'><data:label.name/></a>
+                  </b:loop>
+                </div>
+              </div>
+            </b:if>
+
+          </b:loop>
+
+          <!-- Newer / Older buttons (not on posts or Blogger pages) -->
+          <b:if cond='data:blog.pageType != "item" and data:blog.pageType != "static_page"'>
+            <div class='pager'>
+              <b:if cond='data:newerPageUrl'>
+                <a expr:href='data:newerPageUrl'>&#171; Newer</a>
+              </b:if>
+              <b:if cond='data:olderPageUrl'>
+                <a expr:href='data:olderPageUrl'>Older &#187;</a>
+              </b:if>
+            </div>
+          </b:if>
+
+        </div>
+        <!-- ===== END OF NORMAL CONTENT ===== -->
+
+
+        <!-- ##########################################################################
+             THE BUILT-IN EXTRA PAGES (no category, no labels)
+
+             These pages live inside this file. They are hidden until someone clicks
+             a link such as About. They open at: yourblog.blogspot.com/#about
+             Each page has a START and END line. Change only the WORDS between them.
+             ########################################################################## -->
+        <b:if cond='data:blog.pageType == "index" and not data:blog.searchLabel'>
+          <div class='extra-pages'>
+
+            <!-- ===== BOX 5 START =====
+                 WHERE: Top of every EXTRA PAGE (About, Contact and so on) ONLY.
+                 GOOD FOR: A notice, a small banner.
+                 Paste your code between the two div lines below. -->
+            <div class='custom-html box-extra' data-include=''>
+
+            </div>
+            <!-- ===== BOX 5 END ===== -->
+
+            <!-- ===== EXTRA PAGE 1: ABOUT (address ends with #about) START ===== -->
+            <section class='extra-page card' id='about'>
+              <p><a expr:href='data:blog.homepageUrl'>&#171; Back to Home</a></p>
+              <h1>About <data:blog.title/></h1>
+              <p>Welcome to <data:blog.title/>. We bring you the latest in news, sports and entertainment.</p>
+              <h3>What we do</h3>
+              <p>Write 2 or 3 sentences here about what your blog covers and who it is for.</p>
+              <h3>Contact us</h3>
+              <p>Have a question or a story tip? Open our <a href='#contact'>Contact page</a>.</p>
+            </section>
+            <!-- ===== EXTRA PAGE 1: ABOUT END ===== -->
+
+            <!-- ===== EXTRA PAGE 2: CONTACT (address ends with #contact) START ===== -->
+            <section class='extra-page card' id='contact'>
+              <p><a expr:href='data:blog.homepageUrl'>&#171; Back to Home</a></p>
+              <h1>Contact Us</h1>
+              <p>We would love to hear from you.</p>
+              <ul>
+                <li>Email: <a href='mailto:YOUR-EMAIL@example.com'>YOUR-EMAIL@example.com</a></li>
+                <li>Phone or WhatsApp: YOUR NUMBER (delete this whole line if you do not want it)</li>
+              </ul>
+              <p>We usually reply within 2 working days.</p>
+            </section>
+            <!-- ===== EXTRA PAGE 2: CONTACT END ===== -->
+
+            <!-- ===== EXTRA PAGE 3: PRIVACY POLICY (address ends with #privacy-policy) START ===== -->
+            <section class='extra-page card' id='privacy-policy'>
+              <p><a expr:href='data:blog.homepageUrl'>&#171; Back to Home</a></p>
+              <h1>Privacy Policy</h1>
+              <p>Last updated: WRITE THE DATE HERE</p>
+              <p><data:blog.title/> respects your privacy. This page explains what information we may collect and how we use it.</p>
+              <h3>Information we collect</h3>
+              <p>We may collect information you send us, such as your name and email address when you contact us. Our site may also collect basic visit data such as pages viewed and device type through analytics tools.</p>
+              <h3>Cookies</h3>
+              <p>We and our partners (for example analytics or advertising services) may use cookies to remember your preferences and measure traffic. You can turn cookies off in your browser settings.</p>
+              <h3>Third-party links</h3>
+              <p>Our posts may link to other websites. We are not responsible for their privacy practices.</p>
+              <h3>Contact</h3>
+              <p>Questions about this policy? Email us at <a href='mailto:YOUR-EMAIL@example.com'>YOUR-EMAIL@example.com</a>.</p>
+            </section>
+            <!-- ===== EXTRA PAGE 3: PRIVACY POLICY END ===== -->
+
+            <!-- ===== EXTRA PAGE 4: DISCLAIMER (address ends with #disclaimer) START ===== -->
+            <section class='extra-page card' id='disclaimer'>
+              <p><a expr:href='data:blog.homepageUrl'>&#171; Back to Home</a></p>
+              <h1>Disclaimer</h1>
+              <p>The information on <data:blog.title/> is provided for general information and entertainment only. We try to keep it accurate and up to date, but we make no promises about completeness or accuracy.</p>
+              <p>Opinions in our posts are those of the writers. Please check important facts with official sources before acting on them.</p>
+              <p>We are not responsible for the content of external websites we link to.</p>
+            </section>
+            <!-- ===== EXTRA PAGE 4: DISCLAIMER END ===== -->
+
+            <!-- ===== EXTRA PAGE 5: TERMS (address ends with #terms) START ===== -->
+            <section class='extra-page card' id='terms'>
+              <p><a expr:href='data:blog.homepageUrl'>&#171; Back to Home</a></p>
+              <h1>Terms of Use</h1>
+              <p>By using <data:blog.title/> you agree to these terms.</p>
+              <ul>
+                <li>Content on this site belongs to <data:blog.title/> or its writers. Do not copy it without permission.</li>
+                <li>You may share links to our posts freely.</li>
+                <li>We may update or remove content at any time.</li>
+                <li>We may change these terms from time to time. Continued use means you accept the changes.</li>
+              </ul>
+              <p>Questions? Email us at <a href='mailto:YOUR-EMAIL@example.com'>YOUR-EMAIL@example.com</a>.</p>
+            </section>
+            <!-- ===== EXTRA PAGE 5: TERMS END ===== -->
+
+            <!-- ===== TO ADD ANOTHER EXTRA PAGE: copy one whole section above (from its START
+                 line to its END line), paste it here, and change the id, the title and the words.
+                 Then add a link to it (see README). ===== -->
+
+          </div>
+        </b:if>
+
+        <!-- ===== BOX 7 START =====
+             WHERE: Just above the footer, on EVERY page.
+             GOOD FOR: A newsletter sign-up, an ad.
+             Paste your code between the two div lines below. -->
+        <div class='custom-html' data-include=''>
+
+        </div>
+        <!-- ===== BOX 7 END ===== -->
+
+      </div>
+
+      <!-- ===== FOOTER PICKER (do not change) =====
+           Post pages get the same footer as their category (the post's FIRST label).
+           The Home page and extra pages get the plain footer. -->
+      <b:if cond='data:blog.pageType == "item"'>
+        <b:loop values='data:posts' var='post'>
+          <b:if cond='data:post.labels'>
+            <b:loop index='li' values='data:post.labels' var='label'>
+              <b:if cond='data:li == 0'>
+                <b:include data='label' name='catFooter'/>
+              </b:if>
+            </b:loop>
+          <b:else/>
+            <b:include name='defaultFooter'/>
+          </b:if>
+        </b:loop>
+
+      <b:elseif cond='data:blog.searchLabel'/>
+        <b:if cond='data:posts'>
+          <b:loop index='pi' values='data:posts' var='post'>
+            <b:if cond='data:pi == 0'>
+              <b:loop values='data:post.labels' var='label'>
+                <b:if cond='data:label.name == data:blog.searchLabel'>
+                  <b:include data='label' name='catFooter'/>
+                </b:if>
+              </b:loop>
+            </b:if>
+          </b:loop>
+        <b:else/>
+          <b:include name='defaultFooter'/>
+        </b:if>
+
+      <b:else/>
+        <b:include name='defaultFooter'/>
+      </b:if>
+    </b:includable>
+
+    <!-- ===== MENU LINKS (used inside every header) =====
+         First row: categories. Second row: extra pages.
+         The word after the # sign must match the id of an extra page. -->
+    <b:includable id='menuLinks'>
+      <nav>
+        <a expr:href='data:blog.homepageUrl'>Home</a>
+        <a expr:href='data:blog.homepageUrl + "search/label/News"'>News</a>
+        <a expr:href='data:blog.homepageUrl + "search/label/Sports"'>Sports</a>
+        <a expr:href='data:blog.homepageUrl + "search/label/Entertainment"'>Entertainment</a>
+      </nav>
+      <div class='pagesbar'>
+        <a expr:href='data:blog.homepageUrl + "#about"'>About</a>
+        <a expr:href='data:blog.homepageUrl + "#contact"'>Contact</a>
+        <a expr:href='data:blog.homepageUrl + "#privacy-policy"'>Privacy Policy</a>
+      </div>
+    </b:includable>
+
+    <!-- ===== THE 3 CATEGORY HEADERS =====
+         News = blue, Sports = green with a yellow line, Entertainment = pink and purple.
+         Used by BOTH category pages and post pages.
+         Change the words inside the span tag (the small label next to the name). -->
+    <b:includable id='catHeader' var='label'>
+      <b:if cond='data:label.name == "News"'>
+        <header class='header-news'>
+          <div class='wrap'>
+            <div class='brand'>
+              <a expr:href='data:blog.homepageUrl'><data:blog.title/></a>
+              <span class='tag'>News Desk</span>
+            </div>
+            <b:include name='menuLinks'/>
+          </div>
+        </header>
+
+      <b:elseif cond='data:label.name == "Sports"'/>
+        <header class='header-sports'>
+          <div class='wrap'>
+            <div class='brand'>
+              <a expr:href='data:blog.homepageUrl'><data:blog.title/></a>
+              <span class='tag'>Sports Zone</span>
+            </div>
+            <b:include name='menuLinks'/>
+          </div>
+        </header>
+
+      <b:elseif cond='data:label.name == "Entertainment"'/>
+        <header class='header-entertainment'>
+          <div class='wrap'>
+            <div class='brand'>
+              <a expr:href='data:blog.homepageUrl'><data:blog.title/></a>
+              <span class='tag'>Entertainment Buzz</span>
+            </div>
+            <b:include name='menuLinks'/>
+          </div>
+        </header>
+
+      <b:else/>
+        <b:include name='defaultHeader'/>
+      </b:if>
+    </b:includable>
+
+    <!-- ===== THE PLAIN HEADER (Home page, extra pages, unlabeled posts) ===== -->
+    <b:includable id='defaultHeader'>
+      <header class='header-default'>
+        <div class='wrap'>
+          <div class='brand'>
+            <a expr:href='data:blog.homepageUrl'><data:blog.title/></a>
+          </div>
+          <b:include name='menuLinks'/>
+        </div>
+      </header>
+    </b:includable>
+
+    <!-- ===== EXTRA PAGE LINKS (shown inside every footer) =====
+         To add a link, copy one line and change the word after the # sign and the name. -->
+    <b:includable id='pageLinks'>
+      <p class='pagelinks'>
+        <a expr:href='data:blog.homepageUrl + "#about"'>About</a>
+        <a expr:href='data:blog.homepageUrl + "#contact"'>Contact</a>
+        <a expr:href='data:blog.homepageUrl + "#privacy-policy"'>Privacy Policy</a>
+        <a expr:href='data:blog.homepageUrl + "#disclaimer"'>Disclaimer</a>
+        <a expr:href='data:blog.homepageUrl + "#terms"'>Terms</a>
+      </p>
+    </b:includable>
+
+    <!-- ===== THE 3 CATEGORY FOOTERS =====
+         News = blue, Sports = green, Entertainment = pink.
+         Change the words inside h3 and p to change what the footer says. -->
+    <b:includable id='catFooter' var='label'>
+      <b:if cond='data:label.name == "News"'>
+        <footer class='footer-news'>
+          <div class='wrap'>
+            <h3>News Footer</h3>
+            <p>Breaking stories and daily headlines.</p>
+            <a expr:href='data:blog.homepageUrl'>Home</a>
+            <a expr:href='data:blog.homepageUrl + "search/label/Sports"'>Sports</a>
+            <a expr:href='data:blog.homepageUrl + "search/label/Entertainment"'>Entertainment</a>
+            <b:include name='pageLinks'/>
+          </div>
+        </footer>
+
+      <b:elseif cond='data:label.name == "Sports"'/>
+        <footer class='footer-sports'>
+          <div class='wrap'>
+            <h3>Sports Footer</h3>
+            <p>Scores, highlights and match updates.</p>
+            <a expr:href='data:blog.homepageUrl'>Home</a>
+            <a expr:href='data:blog.homepageUrl + "search/label/News"'>News</a>
+            <a expr:href='data:blog.homepageUrl + "search/label/Entertainment"'>Entertainment</a>
+            <b:include name='pageLinks'/>
+          </div>
+        </footer>
+
+      <b:elseif cond='data:label.name == "Entertainment"'/>
+        <footer class='footer-entertainment'>
+          <div class='wrap'>
+            <h3>Entertainment Footer</h3>
+            <p>Celebrity, movies and music buzz.</p>
+            <a expr:href='data:blog.homepageUrl'>Home</a>
+            <a expr:href='data:blog.homepageUrl + "search/label/News"'>News</a>
+            <a expr:href='data:blog.homepageUrl + "search/label/Sports"'>Sports</a>
+            <b:include name='pageLinks'/>
+          </div>
+        </footer>
+
+      <b:else/>
+        <b:include name='defaultFooter'/>
+      </b:if>
+    </b:includable>
+
+    <!-- ===== THE PLAIN FOOTER (Home page, extra pages, unlabeled posts) ===== -->
+    <b:includable id='defaultFooter'>
+      <footer class='footer-default'>
+        <div class='wrap'>
+          <p>&#169; <data:blog.title/></p>
+          <b:include name='pageLinks'/>
+        </div>
+      </footer>
+    </b:includable>
+
+  </b:widget>
+</b:section>
+
+<!-- ===== BOX 8 START =====
+     WHERE: Very bottom of the page, under the footer, on EVERY page.
+     GOOD FOR: Copyright line, extra links, a chat button.
+     Paste your code between the two div lines below. -->
+<div class='custom-html' data-include=''>
+
+</div>
+<!-- ===== BOX 8 END ===== -->
+
+<!-- ===== EXTRA PAGE SWITCH (do not delete) =====
+     Shows an extra page when its link is clicked, and shows the normal
+     posts again when the person goes back. -->
+<script>
+//<![CDATA[
+(function () {
+  function check() {
+    var id = location.hash.replace('#', '');
+    var page = id ? document.getElementById(id) : null;
+    var open = !!(page && page.className.indexOf('extra-page') > -1);
+    document.body.className = open ? 'show-page' : '';
+    if (open) window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', check);
+  check();
+})();
+//]]>
+</script>
+
+<!-- ===== ADVANCED (BEGINNERS CAN IGNORE THIS) =====
+     Boxes 2 to 8 can also load a code file stored online.
+     To do that, put the file's web address inside data-include='' like this:
+       data-include='https://my-site.com/banner.html'
+     If you pasted code into the box instead, leave data-include='' empty.
+     Do not delete the script below. -->
+<script>
+//<![CDATA[
+document.querySelectorAll('[data-include]').forEach(function (el) {
+  var url = el.getAttribute('data-include');
+  if (!url) return;
+  fetch(url)
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (html) { if (html) el.innerHTML = html; })
+    .catch(function () {});
+});
+//]]>
+</script>
+
+<!-- ===== SCRIPT FILE LINK =====
+     If you have a script.js file online, replace the address below with yours.
+     If you do not have one, leave it as it is. -->
+<script src='https://YOUR-SITE.com/script.js'></script>
+
+</body>
+</html>
